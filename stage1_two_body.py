@@ -129,13 +129,13 @@ def animate_orbit(positions, title, frame_skip=20):
     return ani
 
 
-# ----------------------------------------------------------------
+
 # The code below only runs when this file is executed directly
-# (e.g. `python stage1_two_body.py`), NOT when another file does
+# (e.g. `python stage1_two_body.py`), not when another file does
 # `from stage1_two_body import simulate_orbit`. Without this guard,
 # importing this file would re-trigger all of Stage 1's animations
 # and print statements as an unwanted side effect.
-# ----------------------------------------------------------------
+
 if __name__ == "__main__":
 
     # ---- Shared setup ----
@@ -147,9 +147,7 @@ if __name__ == "__main__":
 
     v_circular = np.sqrt(MU_EARTH / r0)
 
-    # ==========================================================
     # Circular orbit
-    # ==========================================================
     T_analytical_circular = 2 * np.pi * np.sqrt(r0**3 / MU_EARTH)
     num_steps_circular = int(T_analytical_circular * 1.05 / dt)
 
@@ -169,9 +167,8 @@ if __name__ == "__main__":
     else:
         print("Circular orbit did not complete a full revolution in the simulated time.")
 
-    # ==========================================================
+
     # Elliptical orbit (20% faster than circular velocity)
-    # ==========================================================
     v0_ellipse = v_circular * 1.2
     initial_velocity_ellipse = [0, v0_ellipse]
 
@@ -180,8 +177,6 @@ if __name__ == "__main__":
     a_ellipse = 1 / (2 / r0 - v0_ellipse**2 / MU_EARTH)
 
     # Kepler's third law using the ellipse's actual semi-major axis
-    # (NOT r0 — an ellipse's period depends on its semi-major axis,
-    # which is larger than the starting distance r0 once speed increases).
     T_analytical_ellipse = 2 * np.pi * np.sqrt(a_ellipse**3 / MU_EARTH)
     num_steps_ellipse = int(T_analytical_ellipse * 1.05 / dt)
 

@@ -8,8 +8,7 @@ function's interface, so other stages can keep using it unchanged.
 import numpy as np
 
 # Earth's standard gravitational parameter (mu = G * M_earth), in m^3/s^2.
-# Using this single combined constant is standard practice in orbital
-# mechanics — it's known to much higher precision than G and M separately.
+# Using this single combined constant as it's known to much higher precision than G and M separately.
 MU_EARTH = 3.986004418e14
 
 

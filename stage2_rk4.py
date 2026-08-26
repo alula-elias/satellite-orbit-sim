@@ -3,19 +3,12 @@ stage2_rk4.py
 
 Stage 2: implement a 4th-order Runge-Kutta (RK4) integrator and compare
 it against two Euler variants over many orbits:
+1. Explicit (plain) Euler — the naive baseline, known to leak energy steadily over time.
+2. Semi-implicit Euler — the Stage 1 integrator, which has much better long-term energy behavior 
+than plain Euler despite being just as simple to implement.
+3. RK4 — the most accurate of the three, used as the standard integrator from this stage onward.
 
-  1. Explicit (plain) Euler   — the naive baseline, known to leak
-                                 energy steadily over time.
-  2. Semi-implicit Euler      — the Stage 1 integrator, which has
-                                 much better long-term energy behavior
-                                 than plain Euler despite being just
-                                 as simple to implement.
-  3. RK4                      — the most accurate of the three, used
-                                 as the standard integrator from this
-                                 stage onward.
-
-Comparing all three (rather than just Euler vs RK4) tells a more
-accurate story: semi-implicit Euler already fixes most of naive
+Comparing all three (rather than just Euler vs RK4) shows that semi-implicit Euler already fixes most of naive
 Euler's energy drift, but RK4 is still the most accurate choice.
 """
 
@@ -30,7 +23,7 @@ def simulate_orbit_explicit_euler(initial_position, initial_velocity, dt, num_st
     """
     Simulate an orbit using plain (explicit) Euler integration.
 
-    Included only as a deliberately naive baseline for comparison —
+    Included as a deliberately naive baseline for comparison —
     both position and velocity are updated using values from the
     *start* of the step, which is why this method leaks orbital energy
     steadily over time. Not used elsewhere in this project.
@@ -72,18 +65,18 @@ def simulate_orbit_rk4(initial_position, initial_velocity, dt, num_steps):
     Parameters
     ----------
     initial_position : array-like, shape (2,)
-        Starting [x, y] position, meters.
+    Starting [x, y] position, meters.
     initial_velocity : array-like, shape (2,)
-        Starting [vx, vy] velocity, m/s.
+    Starting [vx, vy] velocity, m/s.
     dt : float
-        Time step size, seconds.
+    Time step size, seconds.
     num_steps : int
-        Number of steps to simulate.
+    Number of steps to simulate.
 
     Returns
     -------
     positions : np.ndarray, shape (num_steps, 2)
-        Position history over the simulation.
+    Position history over the simulation.
     """
     position = np.array(initial_position, dtype=float)
     velocity = np.array(initial_velocity, dtype=float)
@@ -132,22 +125,21 @@ def orbital_energy(position, velocity, mu=MU_EARTH):
     Compute specific orbital energy (energy per unit mass) at a given
     state. For an undisturbed two-body orbit this should stay perfectly
     constant — any drift over time is purely numerical integration
-    error, not real physics. This makes it a clean way to measure
-    integrator accuracy.
+    error, not real physics.
 
     Parameters
     ----------
     position : np.ndarray, shape (2,)
-        Position vector, meters.
+    Position vector, meters.
     velocity : np.ndarray, shape (2,)
-        Velocity vector, m/s.
+    Velocity vector, m/s.
     mu : float, optional
-        Gravitational parameter, defaults to Earth's.
+    Gravitational parameter, defaults to Earth's.
 
     Returns
     -------
     float
-        Specific orbital energy, J/kg (m^2/s^2).
+    Specific orbital energy, J/kg (m^2/s^2).
     """
     r = np.linalg.norm(position)
     v = np.linalg.norm(velocity)
@@ -185,13 +177,13 @@ def animate_comparison(positions_a, label_a, color_a, positions_b, label_b, colo
     Parameters
     ----------
     positions_a, positions_b : np.ndarray, shape (num_steps, 2)
-        Position histories to compare. Must be the same length.
+    Position histories to compare. Must be the same length.
     label_a, label_b : str
-        Legend labels for each.
+    Legend labels for each.
     color_a, color_b : str
-        Line/marker colors for each.
+    Line/marker colors for each.
     title : str
-        Plot title.
+    Plot title.
     frame_skip : int, optional
         Only render every Nth simulated step. Set higher than
         Stage 1's default since these runs cover many more orbits
@@ -235,7 +227,7 @@ def animate_comparison(positions_a, label_a, color_a, positions_b, label_b, colo
 
 if __name__ == "__main__":
 
-    # ---- Set up a circular orbit, same as Stage 1 ----
+    # Set up a circular orbit, same as Stage 1 
     altitude = 500e3
     earth_radius = 6.371e6
     r0 = earth_radius + altitude
@@ -265,13 +257,13 @@ if __name__ == "__main__":
         initial_position, initial_velocity, dt, num_steps
     )
 
-    # ==========================================================
+
     # Visual comparison: animate explicit Euler vs RK4 together,
     # over the full 50 orbits. Because explicit Euler leaks ~31%
     # energy over this run, its orbit visibly spirals outward, while
     # RK4 keeps retracing the same tight circle. This makes the
     # energy drift numbers tangible rather than abstract.
-    # ==========================================================
+    
     animate_comparison(
         positions_explicit, "Explicit Euler", "red",
         positions_rk4, "RK4", "green",
