@@ -47,7 +47,7 @@ Simulate a manoeuvre between two circular orbits (e.g. LEO to GEO) — delta-v b
 ### Stage 5 — Consolidation *(upcoming)*
 Refactor into a reusable simulation function, ready to be re-run many times with varied initial conditions.
 
-### Stage 6 — Monte Carlo Uncertainty Analysis *(upcoming, project centrepiece)*
+### Stage 6 — Monte Carlo Uncertainty Analysis *(upcoming)*
 Run hundreds of simulations with small variations in initial conditions to visualize how position uncertainty compounds over time — directly applicable to orbit determination confidence and conjunction assessment.
 
 ---
