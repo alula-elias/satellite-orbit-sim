@@ -42,9 +42,9 @@ Visualized as a side-by-side animation: explicit Euler's orbit visibly spirals o
 Extended the force model to 3D and added Earth's J2 oblateness perturbation, simulating an ISS-inclination (51.6°) orbit. Validated by comparing the simulated nodal regression (RAAN drift) rate against the standard analytical approximation from astrodynamics.
 
 **Result:**
-- Simulated RAAN drift: [-4.78290] deg/day
-- Analytical RAAN drift: [-4.75901] deg/day
-- Error: [0.502]%
+- Simulated RAAN drift: -4.78290 deg/day
+- Analytical RAAN drift: -4.75901 deg/day
+- Error: 0.502%
 
 `stage3_j2.py`
 
@@ -66,6 +66,7 @@ satellite-orbit-sim/
 ├── physics.py           # Reusable gravity model (two-body Newtonian)
 ├── stage1_two_body.py   # Stage 1: Euler integration, Kepler validation
 ├── stage2_rk4.py        # Stage 2: RK4 integration, integrator comparison
+├── stage3_j2.py        # Stage 3: j2 pertubation validated against RAAN drift
 └── README.md
 ```
 
