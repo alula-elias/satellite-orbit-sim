@@ -38,8 +38,15 @@ Visualized as a side-by-side animation: explicit Euler's orbit visibly spirals o
 
 `stage2_rk4.py`
 
-### Stage 3 — J2 Perturbation *(upcoming)*
-Add Earth's oblateness to the force model, to capture real orbital precession effects relevant to ground track prediction and station-keeping.
+### Stage 3 — J2 Perturbation
+Extended the force model to 3D and added Earth's J2 oblateness perturbation, simulating an ISS-inclination (51.6°) orbit. Validated by comparing the simulated nodal regression (RAAN drift) rate against the standard analytical approximation from astrodynamics.
+
+**Result:**
+- Simulated RAAN drift: [-4.78290] deg/day
+- Analytical RAAN drift: [-4.75901] deg/day
+- Error: [0.502]%
+
+`stage3_j2.py`
 
 ### Stage 4 — Hohmann Transfer *(upcoming)*
 Simulate a manoeuvre between two circular orbits (e.g. LEO to GEO) — delta-v budgeting and transfer window planning.
