@@ -48,8 +48,18 @@ Extended the force model to 3D and added Earth's J2 oblateness perturbation, sim
 
 `stage3_j2.py`
 
-### Stage 4 — Hohmann Transfer *(upcoming)*
-Simulate a manoeuvre between two circular orbits (e.g. LEO to GEO) — delta-v budgeting and transfer window planning.
+### Stage 4 — Hohmann Transfer
+Simulated a Hohmann transfer manoeuvre — the minimum-fuel method for moving between two circular orbits using two burns and a coasting ellipse — from a 500 km altitude orbit to a 20,000 km altitude orbit. Validated by comparing the simulated radius and speed reached at the end of the transfer ellipse against the analytical (vis-viva) prediction.
+
+**Result:**
+- Burn 1 (departure): 1977.30 m/s
+- Burn 2 (arrival): 1388.12 m/s
+- Total delta-v: 3365.43 m/s
+- Transfer time: 10,662.7 s (2.96 hours)
+- Radius error at arrival: 0.0000%
+- Speed error at arrival: 0.0000%
+
+`stage4_hohmann.py`
 
 ### Stage 5 — Consolidation *(upcoming)*
 Refactor into a reusable simulation function, ready to be re-run many times with varied initial conditions.
