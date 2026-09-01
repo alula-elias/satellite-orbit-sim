@@ -61,11 +61,25 @@ Simulated a Hohmann transfer manoeuvre — the minimum-fuel method for moving be
 
 `stage4_hohmann.py`
 
-### Stage 5 — Consolidation *(upcoming)*
-Refactor into a reusable simulation function, ready to be re-run many times with varied initial conditions.
+### Stage 5 — Consolidation 
+Refactored the stage-specific integrators from Stages 1–3 into a single, general-purpose `propagate()` function (plus a memory-efficient `propagate_final_state_only()` variant for Stage 6's Monte Carlo runs). Validated as a regression test: rerunning Stage 1's and Stage 2's exact scenarios through the new consolidated function.
 
-### Stage 6 — Monte Carlo Uncertainty Analysis *(upcoming)*
-Run hundreds of simulations with small variations in initial conditions to visualize how position uncertainty compounds over time — directly applicable to orbit determination confidence and conjunction assessment.
+**Result:**
+- Kepler's third law regression: 0.003% error (matches Stage 1 exactly)
+- Energy conservation regression: -0.0000% drift over 50 orbits (matches Stage 2 exactly)
+
+`stage5_consolidation.py`
+
+### Stage 6 — Monte Carlo Uncertainty Analysis
+The project centrepiece: propagated 200 slightly perturbed initial states (100 m position, 0.05 m/s velocity uncertainty, per axis) forward over 10 orbits using the Stage 5 consolidated propagator, to quantify how position uncertainty compounds over time. Validated via a zero-noise sanity check and a monotonic-growth check, rather than an external analytical formula.
+
+**Result:**
+- Zero-noise sanity check: 0.000000 m spread (confirms no artificial dispersion bug)
+- Growth: monotonic and approximately **linear**, from 175 m at t=0 to 21,492 m after 10 orbits — consistent with a small, fixed velocity uncertainty producing a fixed period difference that accumulates evenly, orbit after orbit
+
+This mirrors the core question behind orbit determination confidence and conjunction assessment in real flight dynamics operations: a satellite's position can't be trusted indefinitely from a single old estimate, since a realistic ~100 m/0.05 m/s initial uncertainty compounds to over 21 km of position uncertainty within just 10 orbits (under 16 hours).
+
+`stage6_montecarlo.py`
 
 ---
 
@@ -73,11 +87,17 @@ Run hundreds of simulations with small variations in initial conditions to visua
 
 ```
 satellite-orbit-sim/
-├── physics.py           # Reusable gravity model (two-body Newtonian)
-├── stage1_two_body.py   # Stage 1: Euler integration, Kepler validation
-├── stage2_rk4.py        # Stage 2: RK4 integration, integrator comparison
-├── stage3_j2.py        # Stage 3: j2 pertubation validated against RAAN drift
-└── README.md
+├── physics.py                 # Core gravity model: two-body Newtonian gravity,
+│                               # J2 perturbation, and combined total_acceleration()
+├── stage1_two_body.py         # Stage 1: semi-implicit Euler, Kepler validation
+├── stage2_rk4.py               # Stage 2: RK4 integrator, three-way integrator comparison
+├── stage3_j2.py                 # Stage 3: J2 perturbation, RAAN drift validation
+├── stage4_hohmann.py           # Stage 4: Hohmann transfer, delta-v and transfer time
+├── stage5_consolidation.py     # Stage 5: consolidated propagate() function for Stage 6
+├── stage6_montecarlo.py        # Stage 6: Monte Carlo uncertainty analysis (capstone)
+├── analysis.ipynb              # Full project narrative: methodology, code, plots, results
+├── README.md
+└── .gitignore
 ```
 
 ---
